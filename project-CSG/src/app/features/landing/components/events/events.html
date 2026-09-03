@@ -1,1 +1,103 @@
-<p>events works!</p>
+<section class="events" id="eventos">
+  <div class="events__header">
+    <div>
+      <span class="events__eyebrow">
+        Acontece na CSG
+      </span>
+
+      <h2 class="events__title">
+        Conhecimento que
+        <span>vira conexão.</span>
+      </h2>
+    </div>
+
+    <p class="events__description">
+      Encontros, palestras, workshops e experiências para
+      aprender, compartilhar e crescer em comunidade.
+    </p>
+  </div>
+
+  <div class="events__featured">
+    <div class="events__featured-image">
+      <img
+        [src]="featuredEvent.image"
+        [alt]="featuredEvent.title"
+      />
+
+      <span class="events__featured-tag">
+        Destaque
+      </span>
+    </div>
+
+    <div class="events__featured-content">
+      <div class="events__date">
+        <strong>{{ featuredEvent.day }}</strong>
+
+        <span>
+          {{ featuredEvent.month }}
+        </span>
+      </div>
+      <div class="events__featured-info">
+        <span class="events__type">
+          {{ featuredEvent.type }}
+        </span>
+
+        <h3>
+          {{ featuredEvent.title }}
+        </h3>
+
+        <p>
+          {{ featuredEvent.description }}
+        </p>
+
+        <div class="events__meta">
+          <span>{{ featuredEvent.location }}</span>
+          <span>{{ featuredEvent.time }}</span>
+        </div>
+
+        <a
+          [href]="featuredEvent.link"
+          class="events__button"
+        >
+          Ver evento
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="events__list">
+    @for (event of events; track event.title) {
+      <article class="events__card">
+
+        <div class="events__card-date">
+          <strong>{{ event.day }}</strong>
+          <span>{{ event.month }}</span>
+        </div>
+
+        <div class="events__card-content">
+          <span class="events__type">
+            {{ event.type }}
+          </span>
+
+          <h3>
+            {{ event.title }}
+          </h3>
+
+          <span class="events__card-meta">
+            {{ event.location }} · {{ event.time }}
+          </span>
+        </div>
+
+        <a
+          [href]="event.link"
+          class="events__card-link"
+          [attr.aria-label]="'Ver evento ' + event.title"
+        >
+          ↗
+        </a>
+
+      </article>
+    }
+  </div>
+</section>

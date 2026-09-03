@@ -1,0 +1,361 @@
+@use '../../../../styles/variables' as *;
+
+.supportes{
+  position: relative;
+  overflow: hidden;
+
+  padding: 8rem 5%;
+
+  background: $color-dark;
+  color: $color-white;
+
+  &__glow {
+    position: absolute;
+
+    width: 24rem;
+    height: 24rem;
+
+    border-radius: 50%;
+
+    filter: blur(120px);
+
+    opacity: 0.1;
+
+    pointer-events: none;
+
+    &--orange {
+      top: -10rem;
+      left: -10rem;
+
+      background: $color-orange;
+    }
+
+    &--purple {
+      right: -10rem;
+      bottom: -12rem;
+
+      background: $color-purple;
+    }
+  }
+
+  &__container {
+    position: relative;
+    z-index: 1;
+
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  &__header {
+    max-width: 700px;
+
+    margin: 0 auto 4rem;
+
+    text-align: center;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    margin-bottom: 1.25rem;
+
+    color: $color-orange;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+      content: '';
+
+      width: 1.5rem;
+      height: 1px;
+
+      background: $color-orange;
+    }
+  }
+
+  &__header h2 {
+    margin: 0;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+
+    span {
+      background: linear-gradient(
+        90deg,
+        $color-orange,
+        $color-orange-light,
+        $color-orange-soft
+      );
+
+      background-clip: text;
+      -webkit-background-clip: text;
+
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__header p {
+    max-width: 620px;
+
+    margin: 1.5rem auto 0;
+
+    color: rgba($color-white, 0.58);
+
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  &__grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 1.25rem;
+  }
+
+  &__card {
+    position: relative;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid rgba($color-white, 0.08);
+    border-radius: 1rem;
+
+    background: rgba($color-white, 0.025);
+
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      background 0.3s ease;
+
+    &::before {
+      content: '';
+
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        135deg,
+        rgba($color-orange, 0.05),
+        transparent 50%
+      );
+
+      opacity: 0;
+
+      transition: opacity 0.3s ease;
+
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: translateY(-6px);
+
+      border-color: rgba($color-orange, 0.25);
+
+      background: rgba($color-white, 0.04);
+
+      &::before {
+        opacity: 1;
+      }
+    }
+
+    a {
+      display: block;
+
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  &__logo {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 14rem;
+
+    padding: 2rem;
+
+    background: $color-white;
+
+    overflow: hidden;
+
+    img {
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: contain;
+
+      transition:
+        transform 0.35s ease,
+        filter 0.35s ease;
+    }
+  }
+
+  &__card:hover &__logo img {
+    transform: scale(1.04);
+  }
+
+  &__name {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 3.5rem;
+
+    padding: 0.9rem 1.15rem;
+
+    border-top: 1px solid rgba($color-black, 0.08);
+
+    color: $color-white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  &__external {
+    color: $color-orange;
+
+    font-size: 1rem;
+
+    opacity: 0;
+
+    transform: translate(-4px, 4px);
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  &__card:hover &__external {
+    opacity: 1;
+
+    transform: translate(0, 0);
+  }
+
+  &__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 4rem;
+
+    text-align: center;
+
+    p {
+      margin: 0 0 1rem;
+
+      color: rgba($color-white, 0.5);
+
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+    }
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    padding: 0.85rem 1.5rem;
+
+    border-radius: 999px;
+
+    background: $color-purple;
+
+    color: $color-white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    box-shadow:
+      0 0.75rem 2rem rgba($color-purple, 0.25);
+
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    span {
+      transition: transform 0.25s ease;
+    }
+
+    &:hover {
+      background: $color-orange;
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 0.75rem 2rem rgba($color-orange, 0.25);
+
+      span {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-orange;
+      outline-offset: 4px;
+    }
+  }
+
+  @media (max-width: 1000px) {
+
+    padding: 6rem 5%;
+
+    &__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+
+    padding: 5rem 1.25rem;
+
+    &__header {
+      margin-bottom: 2.5rem;
+    }
+
+    &__header p {
+      font-size: 0.95rem;
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+
+      gap: 1rem;
+    }
+
+    &__logo {
+      height: 13rem;
+    }
+
+    &__cta {
+      margin-top: 3rem;
+    }
+  }
+}

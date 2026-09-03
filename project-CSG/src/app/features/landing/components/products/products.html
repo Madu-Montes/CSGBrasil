@@ -1,1 +1,107 @@
-<p>products works!</p>
+<section class="products" id="produtos">
+  <div class="products__background">
+    <span class="products__glow products__glow--orange"></span>
+    <span class="products__glow products__glow--purple"></span>
+  </div>
+
+  <div class="products__container">
+
+    <header class="products__header">
+      <div class="products__eyebrow">
+        <span></span>
+        Produtos CSG
+      </div>
+
+      <h2>
+        Leve a CSG
+        <span>com você.</span>
+      </h2>
+
+      <p>
+        Produtos criados para quem faz parte da nossa comunidade
+        e quer carregar essa identidade por onde passar.
+      </p>
+    </header>
+
+
+    <div class="products__content">
+
+      <button
+        class="products__arrow products__arrow--prev"
+        type="button"
+        aria-label="Ver produtos anteriores"
+        (click)="scroll('prev')"
+      >
+        <span>←</span>
+      </button>
+
+
+      <div
+        #carousel
+        class="products__carousel"
+      >
+
+        @for (product of products; track product.name) {
+          <article class="products__card">
+            <div class="products__image">
+              <img
+                [src]="product.image"
+                [alt]="product.name"
+                loading="lazy"
+              />
+              <span class="products__badge">
+                CSG
+              </span>
+            </div>
+
+            <div class="products__info">
+              <h3>
+                {{ product.name }}
+              </h3>
+              <p>
+                {{ product.description }}
+              </p>
+
+              <div class="products__bottom">
+
+                <strong>
+                  {{ formatPrice(product.price) }}
+                </strong>
+
+                <a
+                  [href]="product.purchaseUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ getPurchaseLabel(product) }}
+
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        }
+
+      </div>
+
+
+      <button
+        class="products__arrow products__arrow--next"
+        type="button"
+        aria-label="Ver próximos produtos"
+        (click)="scroll('next')"
+      >
+        <span>→</span>
+      </button>
+
+    </div>
+
+    <div class="products__hint">
+      <span></span>
+      Deslize para explorar
+      <span></span>
+    </div>
+
+  </div>
+</section>
