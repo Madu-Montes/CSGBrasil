@@ -59,6 +59,24 @@ export class Products {
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },
+    {
+      name: 'Touca CSG',
+      description:
+        'Uma touca para deixar no estilo cyber.',
+      price: 19.9,
+      image: 'assets/images/products/adesivos-csg.jpg',
+      purchaseType: 'shopee',
+      purchaseUrl: '#',
+    },
+        {
+      name: 'Mousepad CSG',
+      description:
+        'Uma touca para deixar no estilo cyber.',
+      price: 19.9,
+      image: 'assets/images/products/adesivos-csg.jpg',
+      purchaseType: 'shopee',
+      purchaseUrl: '#',
+    },
   ];
 
   scroll(direction: 'prev' | 'next'): void {

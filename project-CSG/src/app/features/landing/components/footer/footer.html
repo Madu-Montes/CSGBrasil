@@ -15,21 +15,15 @@
             escrevendo uma nova história na tecnologia
             e na cibersegurança.
           </p>
-          <a
-            href="#"
-            class="footer__community-button"
-          >
+          <a href="#" class="footer__community-button">
             Entrar na comunidade
             <span>→</span>
           </a>
         </div>
 
         <div class="footer__community-image">
-          <img
-            src="assets/images/footer/community.png"
-            alt="Mulheres da comunidade Cyber Security Girls"
-            loading="lazy"
-          />
+          <img src="assets/images/footer/community.png" alt="Mulheres da comunidade Cyber Security Girls"
+            loading="lazy" />
         </div>
       </div>
 
@@ -38,16 +32,11 @@
           Conecte-se com a CSG
         </h3>
 
-        <div class="footer__social">
+        <div class="footer__socials">
           @for (social of socialLinks; track social.name) {
-            <a
-              [href]="social.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              [attr.aria-label]="social.name"
-            >
-              {{ social.icon }}
-            </a>
+          <a class="footer__social" [href]="social.url" [attr.aria-label]="social.name" target="_blank"
+            rel="noopener noreferrer">
+          </a>
           }
         </div>
 
@@ -56,16 +45,14 @@
             Links importantes
           </span>
           @for (link of footerLinks; track link.label) {
-            <a
-              [href]="link.url"
-            >
-              <span>
-                {{ link.label }}
-              </span>
-              <span class="footer__link-arrow">
-                →
-              </span>
-            </a>
+          <a [href]="link.url">
+            <span>
+              {{ link.label }}
+            </span>
+            <span class="footer__link-arrow">
+              →
+            </span>
+          </a>
           }
         </div>
       </div>
@@ -74,10 +61,7 @@
     <div class="footer__bottom">
       <div class="footer__brand">
         <div class="footer__logo">
-          <img
-            src="assets/images/logo-branca.png"
-            alt="Cyber Security Girls BR"
-          />
+          <img src="assets/images/logo-branca.png" alt="Cyber Security Girls BR" />
         </div>
         <div class="footer__divider"></div>
         <p>

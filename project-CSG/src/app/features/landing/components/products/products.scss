@@ -1,9 +1,7 @@
 @use '../../../../styles/variables' as *;
 
 .products {
-  position: relative;
-  overflow: hidden;
-  background: $color-black;
+  background-color: $color-dark;
   padding: 8rem 5%;
   color: $color-white;
 
@@ -79,7 +77,6 @@
 
     span {
       display: block;
-
       background: linear-gradient(
         90deg,
         $color-orange,
@@ -89,7 +86,6 @@
 
       background-clip: text;
       -webkit-background-clip: text;
-
       color: transparent;
       -webkit-text-fill-color: transparent;
     }
@@ -98,9 +94,7 @@
   &__header p {
     max-width: 600px;
     margin-top: 1.5rem;
-
     color: rgba($color-white, 0.65);
-
     font-family: 'Lato', sans-serif;
     font-size: 1.05rem;
     line-height: 1.7;
@@ -116,14 +110,10 @@
   &__carousel {
     display: flex;
     gap: 1.5rem;
-
     width: 100%;
-
     overflow-x: auto;
-
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
-
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -133,16 +123,11 @@
 
   &__card {
     flex: 0 0 calc(33.333% - 1rem);
-
     overflow: hidden;
-
     scroll-snap-align: start;
-
     border: 1px solid rgba($color-white, 0.08);
     border-radius: 1rem;
-
     background: rgba($color-white, 0.025);
-
     transition:
       transform 0.3s ease,
       border-color 0.3s ease,
@@ -150,9 +135,7 @@
 
     &:hover {
       transform: translateY(-8px);
-
       border-color: rgba($color-orange, 0.35);
-
       box-shadow:
         0 1.5rem 4rem rgba($color-black, 0.4),
         0 0 2rem rgba($color-orange, 0.08);
@@ -161,21 +144,15 @@
 
   &__image {
     position: relative;
-
     aspect-ratio: 4 / 3;
-
     overflow: hidden;
-
     background: rgba($color-white, 0.04);
 
     img {
       width: 100%;
       height: 100%;
-
       display: block;
-
       object-fit: cover;
-
       transition: transform 0.5s ease;
     }
   }
@@ -188,16 +165,11 @@
     position: absolute;
     top: 1rem;
     left: 1rem;
-
     padding: 0.4rem 0.7rem;
-
     border: 1px solid rgba($color-orange, 0.4);
     border-radius: 999px;
-
     background: rgba($color-black, 0.75);
-
     color: $color-orange;
-
     font-family: 'Poppins', sans-serif;
     font-size: 0.65rem;
     font-weight: 600;
@@ -210,7 +182,6 @@
 
   &__info h3 {
     margin: 0;
-
     font-family: 'Poppins', sans-serif;
     font-size: 1.2rem;
     font-weight: 600;
@@ -218,11 +189,8 @@
 
   &__info p {
     min-height: 3.4rem;
-
     margin: 0.75rem 0 1.5rem;
-
     color: rgba($color-white, 0.55);
-
     font-family: 'Lato', sans-serif;
     font-size: 0.9rem;
     line-height: 1.55;
@@ -233,14 +201,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-
     padding-top: 1.25rem;
-
     border-top: 1px solid rgba($color-white, 0.07);
 
     strong {
       color: $color-white;
-
       font-family: 'Poppins', sans-serif;
       font-size: 1.15rem;
       font-weight: 600;
@@ -250,16 +215,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-
       padding: 0.7rem 1rem;
-
       border: 1px solid rgba($color-orange, 0.35);
       border-radius: 0.5rem;
-
       background: rgba($color-orange, 0.08);
-
       color: $color-orange;
-
       font-family: 'Poppins', sans-serif;
       font-size: 0.75rem;
       font-weight: 600;
@@ -278,7 +238,6 @@
       &:hover {
         background: $color-orange;
         color: $color-white;
-
         transform: translateY(-2px);
 
         span {
@@ -295,20 +254,14 @@
 
   &__arrow {
     flex-shrink: 0;
-
     width: 3rem;
     height: 3rem;
-
     display: grid;
     place-items: center;
-
     border: 1px solid rgba($color-white, 0.12);
     border-radius: 50%;
-
     background: rgba($color-white, 0.04);
-
     color: $color-white;
-
     cursor: pointer;
 
     transition:
@@ -319,7 +272,6 @@
     &:hover {
       background: $color-orange;
       border-color: $color-orange;
-
       transform: scale(1.05);
     }
 
@@ -338,11 +290,8 @@
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-
     margin-top: 2rem;
-
     color: rgba($color-white, 0.35);
-
     font-family: 'Lato', sans-serif;
     font-size: 0.75rem;
 

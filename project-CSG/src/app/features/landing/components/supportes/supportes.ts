@@ -23,7 +23,7 @@ export class Supportes {
     {
       name: 'IAM Brasil',
       logo: 'assets/images/IAM.png',
-      website: 'https://www.iambrasil.com.br/',
+      website: 'https://iambrasil.com.br/',
     },
     {
       name: 'Oracle',
@@ -33,9 +33,7 @@ export class Supportes {
     {
       name: 'Hekate, Inc.',
       logo: 'assets/images/Hekate.png',
-      website: 'https://www.hekate.io/',
+      website: 'https://www.hekateinc.com/',
     },
   ];
-
-  readonly supporteContactUrl = '#';
 }

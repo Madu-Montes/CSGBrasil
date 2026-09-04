@@ -23,17 +23,17 @@ export class Footer {
     {
       name: 'Instagram',
       icon: '◎',
-      url: '#',
+      url: 'https://www.instagram.com/cyber_securitygirlsbr/?source=omni_redirect',
     },
     {
       name: 'LinkedIn',
       icon: 'in',
-      url: '#',
+      url: 'https://www.linkedin.com/company/cybersecuritygirlsbr/posts/?feedView=all',
     },
     {
       name: 'YouTube',
       icon: '▶',
-      url: '#',
+      url: 'https://www.youtube.com/@cybersecuritygirlsbr7425',
     },
     {
       name: 'GitHub',

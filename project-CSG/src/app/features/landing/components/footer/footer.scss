@@ -210,9 +210,7 @@
 
   &__links-title {
     margin-bottom: 0.45rem;
-
     color: rgba($color-white, 0.65);
-
     font-family: 'Poppins', sans-serif;
     font-size: 0.65rem;
     font-weight: 500;
@@ -261,25 +259,21 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 2rem;
-
     padding: 1.5rem 0.25rem 0.25rem;
   }
 
   &__brand {
     display: flex;
     align-items: center;
-
     gap: 1rem;
   }
 
   &__logo {
-    width: 8rem;
+    width: 6rem;
 
     img {
       display: block;
-
       width: 100%;
       height: auto;
     }
@@ -288,15 +282,12 @@
   &__divider {
     width: 1px;
     height: 2rem;
-
     background: rgba($color-white, 0.25);
   }
 
   &__brand p {
     margin: 0;
-
     color: rgba($color-white, 0.6);
-
     font-family: 'Lato', sans-serif;
     font-size: 0.75rem;
     line-height: 1.25;
@@ -311,12 +302,9 @@
     flex-direction: column;
     align-items: flex-end;
     gap: 0.2rem;
-
     color: rgba($color-white, 0.35);
-
     font-family: 'Lato', sans-serif;
     font-size: 0.65rem;
-
     text-align: right;
   }
 
@@ -374,13 +362,11 @@
     &__bottom {
       flex-direction: column;
       align-items: flex-start;
-
       padding-top: 1.5rem;
     }
 
     &__copyright {
       align-items: flex-start;
-
       text-align: left;
     }
   }
