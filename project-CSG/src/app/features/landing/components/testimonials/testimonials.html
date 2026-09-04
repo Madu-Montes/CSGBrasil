@@ -1,0 +1,45 @@
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials__header">
+    <span class="testimonials__eyebrow">
+      Vozes da comunidade
+    </span>
+
+    <h2 class="testimonials__title">
+      Quem vive a CSG,
+      <span>conta a história.</span>
+    </h2>
+
+    <p class="testimonials__description">
+      Mais do que conhecimento, construímos conexões que transformam
+      trajetórias profissionais e pessoais.
+    </p>
+  </div>
+
+  <div class="testimonials__grid">
+    @for (testimonial of testimonials; track testimonial.name) {
+      <article class="testimonials__card">
+
+        <div class="testimonials__quote">
+          “
+        </div>
+
+        <p class="testimonials__text">
+          {{ testimonial.text }}
+        </p>
+
+        <div class="testimonials__author">
+          <img
+            [src]="testimonial.image"
+            [alt]="'Foto de ' + testimonial.name"
+          />
+
+          <div class="testimonials__author-info">
+            <strong>{{ testimonial.name }}</strong>
+            <span>{{ testimonial.role }}</span>
+          </div>
+        </div>
+
+      </article>
+    }
+  </div>
+</section>

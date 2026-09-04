@@ -1,0 +1,223 @@
+@use '../../../../styles/variables' as *;
+
+.testimonials {
+  padding: 8rem 6rem;
+
+  background-color: $color-dark;
+
+  &__header {
+    max-width: 700px;
+    margin-bottom: 4rem;
+  }
+
+  &__eyebrow {
+    display: inline-block;
+
+    margin-bottom: 1rem;
+
+    color: $color-orange;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 0;
+
+    color: $color-gray;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+
+    span {
+      display: block;
+
+      background: linear-gradient(
+        90deg,
+        $color-orange 0%,
+        $color-orange-light 50%,
+        $color-orange-soft 100%
+      );
+
+      background-clip: text;
+      -webkit-background-clip: text;
+
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  &__description {
+    max-width: 600px;
+
+    margin: 1.5rem 0 0;
+
+    color: rgba($color-gray, 0.65);
+
+    font-family: 'Lato', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  &__card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 380px;
+    padding: 2rem;
+
+    border: 1px solid rgba($color-gray, 0.1);
+    border-radius: 16px;
+
+    background: rgba($color-gray, 0.025);
+
+    overflow: hidden;
+
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    // Glow decorativo
+    &::before {
+      content: '';
+
+      position: absolute;
+      top: -100px;
+      right: -100px;
+
+      width: 200px;
+      height: 200px;
+
+      border-radius: 50%;
+
+      background: rgba($color-purple, 0.15);
+
+      filter: blur(60px);
+
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: translateY(-6px);
+
+      border-color: rgba($color-purple, 0.5);
+
+      box-shadow:
+        0 0 25px rgba($color-purple, 0.08),
+        inset 0 0 25px rgba($color-purple, 0.03);
+    }
+
+    &:nth-child(2) {
+      &::before {
+        background: rgba($color-orange, 0.12);
+      }
+
+      &:hover {
+        border-color: rgba($color-orange, 0.5);
+
+        box-shadow:
+          0 0 25px rgba($color-orange, 0.08),
+          inset 0 0 25px rgba($color-orange, 0.03);
+      }
+    }
+  }
+
+  &__quote {
+    color: $color-purple;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 0.7;
+
+    opacity: 0.8;
+  }
+
+  &__text {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+
+    margin: 1.5rem 0 2rem;
+
+    color: rgba($color-gray, 0.72);
+
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  &__author {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding-top: 1.5rem;
+
+    border-top: 1px solid rgba($color-gray, 0.1);
+  }
+
+  &__author img {
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid rgba($color-purple, 0.7);
+    border-radius: 50%;
+
+    object-fit: cover;
+  }
+
+  &__author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    strong {
+      color: $color-gray;
+
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    span {
+      color: rgba($color-gray, 0.45);
+
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .testimonials {
+    padding: 5rem 2rem;
+
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__card {
+      min-height: auto;
+    }
+  }
+}

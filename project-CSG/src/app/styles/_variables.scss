@@ -1,0 +1,55 @@
+// ========================================
+// COLORS
+// ========================================
+
+$color-purple: #421591;
+$color-orange: #fc4a0c;
+$color-orange-light: #ff5c26;
+$color-orange-soft: #ffb199;
+$color-gray: #ebebeb;
+$color-dark: #070916;
+$bg-alt: #0c0e22;
+
+$color-white: #ffffff;
+$color-black: #000000;
+
+// ========================================
+// TYPOGRAPHY
+// ========================================
+
+$font-display: 'Poppins', sans-serif;
+$font-body: 'Lato', sans-serif;
+$font-body: 'JetBrains+Mono', sans-serif;
+$font-body: 'Space+Grotesk', sans-serif;
+$font-body: 'Unbounded', sans-serif;
+
+
+// ========================================
+// SPACING
+// ========================================
+
+$spacing-xs: 0.5rem;   // 8px
+$spacing-sm: 1rem;     // 16px
+$spacing-md: 1.5rem;   // 24px
+$spacing-lg: 3rem;      // 48px
+$spacing-xl: 5rem;      // 80px
+$spacing-xxl: 7.5rem;  // 120px
+
+
+// ========================================
+// BORDER RADIUS
+// ========================================
+
+$radius-sm: 0.5rem;
+$radius-md: 1rem;
+$radius-lg: 1.5rem;
+$radius-full: 999px;
+
+
+// ========================================
+// TRANSITIONS
+// ========================================
+
+$transition-fast: 150ms ease;
+$transition-normal: 300ms ease;
+$transition-slow: 500ms ease;

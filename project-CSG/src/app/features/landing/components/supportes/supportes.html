@@ -1,0 +1,81 @@
+<section class="supportes" id="parceiros">
+  <div class="supportes__glow supportes__glow--orange"></div>
+  <div class="supportes__glow supportes__glow--purple"></div>
+
+  <div class="supportes__container">
+    <header class="supportes__header">
+      <span class="supportes__eyebrow">
+        Nossa rede
+      </span>
+      <h2>
+        Nossos
+        <span>apoiadores.</span>
+      </h2>
+      <p>
+        Conheça as empresas e instituições que acreditam na nossa
+        missão e ajudam a fortalecer a presença feminina na
+        tecnologia e na cibersegurança.
+      </p>
+    </header>
+
+    <div class="supportes__grid">
+      @for (partner of supportes; track partner.name) {
+        <article class="supportes__card">
+          @if (partner.website) {
+            <a
+              [href]="partner.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'Visitar site da ' + partner.name"
+            >
+              <div class="supportes__logo">
+                <img
+                  [src]="partner.logo"
+                  [alt]="'Logo ' + partner.name"
+                  loading="lazy"
+                />
+              </div>
+              <div class="supportes__name">
+                <span>
+                  {{ partner.name }}
+                </span>
+
+                <span class="supportes__external">
+                  ↗
+                </span>
+              </div>
+            </a>
+
+          } @else {
+            <div class="supportes__logo">
+              <img
+                [src]="partner.logo"
+                [alt]="'Logo ' + partner.name"
+                loading="lazy"
+              />
+            </div>
+            <div class="supportes__name">
+              <span>
+                {{ partner.name }}
+              </span>
+            </div>
+          }
+        </article>
+      }
+    </div>
+
+    <div class="supportes__cta">
+      <p>
+        Quer fazer parte dessa rede?
+      </p>
+      <a
+        href="https://forms.gle/N1k3Uyhe5kv3DEeR8" target="_blank"
+        class="supportes__button"
+      >
+        Torne-se um parceiro
+        <span>↗</span>
+      </a>
+    </div>
+
+  </div>
+</section>
