@@ -1,7 +1,10 @@
 <header class="navbar">
   <div class="navbar__logo">
-    <a href="/">
-      <img src="assets/images/logo-branca.png" alt="Cyber Security Girls">
+    <a href="/" aria-label="Cyber Security Girls - início">
+      <img
+        src="assets/images/logo-branca.png"
+        alt="Cyber Security Girls"
+      />
     </a>
   </div>
 
@@ -10,14 +13,50 @@
     <a href="#depoimentos">Depoimentos</a>
     <a href="#eventos">Eventos</a>
     <a href="#produtos">Produtos</a>
-    <a href="#Parceiros">Parceiros</a>
+    <a href="#parceiros">Parceiros</a>
   </nav>
 
   <div class="navbar__action">
-    <a href="https://forms.gle/N1k3Uyhe5kv3DEeR8"
-          target="_blank" class="navbar__button">
-      Quero me voluntariar
+    <a
+      href="https://forms.gle/N1k3Uyhe5kv3DEeR8"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="navbar__button"
+    >
+      <span>Quero me voluntariar</span>
+      <span class="navbar__button-icon">↗</span>
     </a>
   </div>
+
+  <button
+    class="navbar__menu"
+    type="button"
+    [class.is-open]="menuOpen"
+    [attr.aria-expanded]="menuOpen"
+    aria-label="Abrir menu"
+    (click)="toggleMenu()"
+  >
+    <span></span>
+    <i></i>
+  </button>
 </header>
 
+<div class="navbar__mobile" [class.is-open]="menuOpen">
+  <nav aria-label="Navegação mobile">
+    <a href="#sobre" (click)="closeMenu()">Sobre</a>
+    <a href="#depoimentos" (click)="closeMenu()">Depoimentos</a>
+    <a href="#eventos" (click)="closeMenu()">Eventos</a>
+    <a href="#produtos" (click)="closeMenu()">Produtos</a>
+    <a href="#parceiros" (click)="closeMenu()">Parceiros</a>
+  </nav>
+
+  <a
+    href="https://forms.gle/N1k3Uyhe5kv3DEeR8"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="navbar__mobile-button"
+  >
+    Quero me voluntariar
+    <span>↗</span>
+  </a>
+</div>
