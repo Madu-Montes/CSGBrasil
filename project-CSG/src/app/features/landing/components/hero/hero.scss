@@ -2,13 +2,10 @@
 
 .hero {
   min-height: calc(100vh - 80px);
-
   display: grid;
   grid-template-columns: 65% 35%;
   align-items: center;
-
   padding: 4rem 6rem;
-
   background-color: $color-dark;
   overflow: hidden;
 
