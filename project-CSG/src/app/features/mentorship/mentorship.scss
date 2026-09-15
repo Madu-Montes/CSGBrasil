@@ -1,7 +1,8 @@
-@use '../../../styles/variables' as *;
+@use '../../styles/variables' as *;
 
 .mentorship {
-  background-color: $color-dark;
+  overflow: hidden;
+  background: $color-dark;
   color: $color-white;
 
   &__container {
@@ -13,12 +14,13 @@
     position: relative;
     display: flex;
     align-items: center;
-    min-height: 90vh;
+    min-height: 100vh;
+    padding: 10rem 5% 6rem;
     overflow: hidden;
-    padding: 8rem 5%;
   }
 
-  &__hero-background {
+  &__grid,
+  &__cta-grid {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -35,44 +37,49 @@
       );
 
     background-size: 5rem 5rem;
+  }
 
-    &::after {
-      content: '';
-      position: absolute;
-      top: 15%;
-      right: 5%;
-      width: 30rem;
-      height: 30rem;
-      border-radius: 50%;
-      background: rgba($color-purple, 0.12);
-      filter: blur(100px);
-    }
+  &__grid::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 5%;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 50%;
+    background: rgba($color-purple, 0.12);
+    filter: blur(110px);
   }
 
   &__hero-content {
     position: relative;
     z-index: 1;
-    width: min(850px, 100%);
+    width: min(900px, 100%);
+  }
+
+  &__eyebrow,
+  &__label,
+  &__hero-index {
+    font-family: 'Space Mono', monospace;
   }
 
   &__eyebrow {
     display: block;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
     color: $color-orange;
-    font-family: 'Space Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
   &__hero h1 {
-    max-width: 850px;
+    max-width: 900px;
     margin: 0;
     font-family: 'Poppins', sans-serif;
-    font-size: clamp(3rem, 7vw, 6.5rem);
-    font-weight: 600;
-    line-height: 0.95;
-    letter-spacing: -0.04em;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.055em;
 
     span {
       display: block;
@@ -81,25 +88,25 @@
   }
 
   &__hero p {
-    max-width: 620px;
-    margin: 2rem 0 2.5rem;
-    color: rgba($color-white, 0.6);
+    max-width: 570px;
+    margin: 2.5rem 0;
+    color: rgba($color-white, 0.58);
     font-family: 'Lato', sans-serif;
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.8;
   }
 
   &__button {
     display: inline-flex;
     align-items: center;
     gap: 1rem;
-    padding: 0.9rem 1.3rem;
+    padding: 0.85rem 1.25rem;
     border: 1px solid $color-orange;
     border-radius: 6px;
     background: $color-orange;
     color: $color-white;
     font-family: 'Poppins', sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     text-decoration: none;
     transition:
@@ -127,43 +134,87 @@
     }
   }
 
-  &__about,
-  &__dedication,
+  &__hero-index {
+    position: absolute;
+    right: 5%;
+    bottom: 3rem;
+    z-index: 1;
+    display: flex;
+    gap: 1.5rem;
+    color: rgba($color-white, 0.25);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  &__intro,
+  &__how,
   &__expectations,
   &__pillars {
-    padding: 8rem 0;
+    padding: 9rem 0;
   }
 
-  &__about,
-  &__expectations {
-    background-color: $color-dark;
-  }
-
-  &__dedication,
+  &__how,
   &__pillars {
-    background-color: darken($color-dark, 1%);
+    background: darken($color-dark, 1%);
   }
 
-  &__section-heading {
-    max-width: 700px;
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
     margin-bottom: 4rem;
+    color: rgba($color-white, 0.38);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 
-    > span {
-      display: block;
-      margin-bottom: 1rem;
-      color: rgba($color-white, 0.4);
-      font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    span:first-child {
+      color: $color-orange;
     }
+  }
+
+  &__intro-content {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 6rem;
 
     h2 {
       margin: 0;
       font-family: 'Poppins', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
       font-weight: 500;
-      line-height: 1.1;
+      line-height: 1;
+      letter-spacing: -0.04em;
+
+      span {
+        color: $color-orange;
+      }
+    }
+
+    div {
+      padding-top: 0.5rem;
+    }
+
+    p {
+      margin: 0 0 1.5rem;
+      color: rgba($color-white, 0.55);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+  }
+
+  &__heading {
+    max-width: 700px;
+    margin-bottom: 4rem;
+
+    h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.04em;
 
       span {
         color: $color-orange;
@@ -171,65 +222,66 @@
     }
   }
 
-  &__about-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-
-    p {
-      margin: 0;
-      color: rgba($color-white, 0.6);
-      font-family: 'Lato', sans-serif;
-      font-size: 1rem;
-      line-height: 1.8;
-    }
+  &__steps {
+    border-top: 1px solid rgba($color-white, 0.08);
   }
 
-  &__dedication-grid,
-  &__pillars-grid {
+  &__step {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-  }
+    grid-template-columns: 100px 1fr;
+    gap: 3rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba($color-white, 0.08);
 
-  &__info-card,
-  &__pillars-grid article {
-    min-height: 280px;
-    padding: 2rem;
-    border: 1px solid rgba($color-white, 0.08);
-    background-color: $color-dark;
-
-    span {
+    > span {
       color: $color-orange;
       font-family: 'Space Mono', monospace;
       font-size: 0.7rem;
     }
 
     h3 {
-      margin: 3rem 0 1rem;
+      margin: 0 0 0.75rem;
       font-family: 'Poppins', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.4rem;
       font-weight: 500;
     }
 
     p {
+      max-width: 600px;
       margin: 0;
       color: rgba($color-white, 0.5);
       font-family: 'Lato', sans-serif;
-      font-size: 0.9rem;
       line-height: 1.7;
     }
   }
 
-  &__expectations-list {
+  &__expectations-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 6rem;
+
+    h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1;
+
+      span {
+        display: block;
+        color: $color-orange;
+      }
+    }
+  }
+
+  &__list {
     border-top: 1px solid rgba($color-white, 0.08);
 
     > div {
       display: grid;
-      grid-template-columns: 80px 1fr;
-      align-items: center;
-      gap: 2rem;
-      padding: 1.5rem 0;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+      padding: 1.35rem 0;
       border-bottom: 1px solid rgba($color-white, 0.08);
 
       span {
@@ -240,46 +292,93 @@
 
       p {
         margin: 0;
-        color: rgba($color-white, 0.75);
+        color: rgba($color-white, 0.7);
         font-family: 'Lato', sans-serif;
-        font-size: 1rem;
       }
     }
   }
 
-  &__pillars-grid {
-    grid-template-columns: repeat(4, 1fr);
+  &__pillars > .mentorship__container > h2 {
+    max-width: 700px;
+    margin: 0 0 4rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+
+    span {
+      color: $color-orange;
+    }
+  }
+
+  &__pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid rgba($color-white, 0.08);
+    border-left: 1px solid rgba($color-white, 0.08);
 
     article {
       min-height: 260px;
+      padding: 2rem;
+      border-right: 1px solid rgba($color-white, 0.08);
+      border-bottom: 1px solid rgba($color-white, 0.08);
+
+      > span {
+        color: $color-orange;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.7rem;
+      }
+
+      h3 {
+        margin: 4rem 0 1rem;
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 500;
+      }
+
+      p {
+        max-width: 400px;
+        margin: 0;
+        color: rgba($color-white, 0.5);
+        font-family: 'Lato', sans-serif;
+        line-height: 1.7;
+      }
     }
   }
 
   &__cta {
-    padding: 8rem 5%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 10rem 5%;
+    overflow: hidden;
+    background: $color-purple;
     text-align: center;
-    background-color: $color-purple;
   }
 
   &__cta-content {
-    max-width: 800px;
-    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
 
     > span {
       display: block;
-      margin-bottom: 1rem;
-      color: rgba($color-white, 0.55);
+      margin-bottom: 1.5rem;
+      color: rgba($color-white, 0.5);
       font-family: 'Space Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
     h2 {
       margin: 0 0 2.5rem;
       font-family: 'Poppins', sans-serif;
-      font-size: clamp(2rem, 5vw, 4rem);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
       font-weight: 500;
-      line-height: 1.05;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
 
       strong {
         color: $color-orange;
@@ -303,42 +402,51 @@
 @media (max-width: 800px) {
   .mentorship {
     &__hero {
-      min-height: 80vh;
-      padding: 7rem 1.25rem 5rem;
+      min-height: 90vh;
+      padding: 8rem 1.25rem 5rem;
     }
 
     &__hero h1 {
-      font-size: clamp(3rem, 14vw, 5rem);
+      font-size: clamp(3.2rem, 14vw, 5rem);
     }
 
     &__hero p {
       font-size: 0.95rem;
     }
 
-    &__about,
-    &__dedication,
+    &__hero-index {
+      right: 1.25rem;
+      bottom: 2rem;
+    }
+
+    &__intro,
+    &__how,
     &__expectations,
     &__pillars {
-      padding: 5rem 0;
+      padding: 6rem 0;
     }
 
-    &__about-content {
+    &__intro-content,
+    &__expectations-content {
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 3rem;
     }
 
-    &__dedication-grid,
-    &__pillars-grid {
+    &__step {
+      grid-template-columns: 40px 1fr;
+      gap: 1rem;
+    }
+
+    &__pillar-grid {
       grid-template-columns: 1fr;
     }
 
-    &__info-card,
-    &__pillars-grid article {
-      min-height: auto;
+    &__pillar-grid article {
+      min-height: 220px;
     }
 
     &__cta {
-      padding: 5rem 1.25rem;
+      padding: 7rem 1.25rem;
     }
   }
 }
