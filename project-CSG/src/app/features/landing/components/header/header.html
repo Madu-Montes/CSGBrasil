@@ -1,41 +1,28 @@
 <header class="navbar">
   <div class="navbar__logo">
     <a href="/" aria-label="Cyber Security Girls - início">
-      <img
-        src="assets/images/logo-branca.png"
-        alt="Cyber Security Girls"
-      />
+      <img src="assets/images/logo-branca.png" alt="Cyber Security Girls" />
     </a>
   </div>
 
   <nav class="navbar__links" aria-label="Navegação principal">
-    <a href="#sobre">Sobre</a>
-    <a href="#depoimentos">Depoimentos</a>
-    <a href="#eventos">Eventos</a>
-    <a href="#produtos">Produtos</a>
-    <a href="#parceiros">Parceiros</a>
+    <a href="/#sobre">Sobre</a>
+    <a href="/#depoimentos">Depoimentos</a>
+    <a href="/#eventos">Eventos</a>
+    <a href="/mentoria">Mentoria</a>
+    <a href="/#produtos">Produtos</a>
+    <a href="/#apoiadores">Apoiadores</a>
   </nav>
 
   <div class="navbar__action">
-    <a
-      href="https://forms.gle/N1k3Uyhe5kv3DEeR8"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="navbar__button"
-    >
+    <a href="https://forms.gle/N1k3Uyhe5kv3DEeR8" target="_blank" rel="noopener noreferrer" class="navbar__button">
       <span>Quero me voluntariar</span>
       <span class="navbar__button-icon">↗</span>
     </a>
   </div>
 
-  <button
-    class="navbar__menu"
-    type="button"
-    [class.is-open]="menuOpen"
-    [attr.aria-expanded]="menuOpen"
-    aria-label="Abrir menu"
-    (click)="toggleMenu()"
-  >
+  <button class="navbar__menu" type="button" [class.is-open]="menuOpen" [attr.aria-expanded]="menuOpen"
+    aria-label="Abrir menu" (click)="toggleMenu()">
     <span></span>
     <i></i>
   </button>
@@ -46,16 +33,12 @@
     <a href="#sobre" (click)="closeMenu()">Sobre</a>
     <a href="#depoimentos" (click)="closeMenu()">Depoimentos</a>
     <a href="#eventos" (click)="closeMenu()">Eventos</a>
+    <a href="/mentoria" (click)="closeMenu()">Mentoria</a>
     <a href="#produtos" (click)="closeMenu()">Produtos</a>
-    <a href="#parceiros" (click)="closeMenu()">Parceiros</a>
+    <a href="#apoiadores" (click)="closeMenu()">apoiadores</a>
   </nav>
 
-  <a
-    href="https://forms.gle/N1k3Uyhe5kv3DEeR8"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="navbar__mobile-button"
-  >
+  <a href="https://forms.gle/N1k3Uyhe5kv3DEeR8" target="_blank" rel="noopener noreferrer" class="navbar__mobile-button">
     Quero me voluntariar
     <span>↗</span>
   </a>

@@ -1,0 +1,344 @@
+@use '../../../styles/variables' as *;
+
+.mentorship {
+  background-color: $color-dark;
+  color: $color-white;
+
+  &__container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+  }
+
+  &__hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 90vh;
+    overflow: hidden;
+    padding: 8rem 5%;
+  }
+
+  &__hero-background {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+      linear-gradient(
+        rgba($color-white, 0.025) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba($color-white, 0.025) 1px,
+        transparent 1px
+      );
+
+    background-size: 5rem 5rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 15%;
+      right: 5%;
+      width: 30rem;
+      height: 30rem;
+      border-radius: 50%;
+      background: rgba($color-purple, 0.12);
+      filter: blur(100px);
+    }
+  }
+
+  &__hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(850px, 100%);
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 1.5rem;
+    color: $color-orange;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__hero h1 {
+    max-width: 850px;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+
+    span {
+      display: block;
+      color: $color-orange;
+    }
+  }
+
+  &__hero p {
+    max-width: 620px;
+    margin: 2rem 0 2.5rem;
+    color: rgba($color-white, 0.6);
+    font-family: 'Lato', sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.3rem;
+    border: 1px solid $color-orange;
+    border-radius: 6px;
+    background: $color-orange;
+    color: $color-white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+
+    span {
+      transition: transform 0.25s ease;
+    }
+
+    &:hover {
+      background: transparent;
+      color: $color-orange;
+      transform: translateY(-2px);
+
+      span {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-orange;
+      outline-offset: 4px;
+    }
+  }
+
+  &__about,
+  &__dedication,
+  &__expectations,
+  &__pillars {
+    padding: 8rem 0;
+  }
+
+  &__about,
+  &__expectations {
+    background-color: $color-dark;
+  }
+
+  &__dedication,
+  &__pillars {
+    background-color: darken($color-dark, 1%);
+  }
+
+  &__section-heading {
+    max-width: 700px;
+    margin-bottom: 4rem;
+
+    > span {
+      display: block;
+      margin-bottom: 1rem;
+      color: rgba($color-white, 0.4);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+
+      span {
+        color: $color-orange;
+      }
+    }
+  }
+
+  &__about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+
+    p {
+      margin: 0;
+      color: rgba($color-white, 0.6);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+  }
+
+  &__dedication-grid,
+  &__pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  &__info-card,
+  &__pillars-grid article {
+    min-height: 280px;
+    padding: 2rem;
+    border: 1px solid rgba($color-white, 0.08);
+    background-color: $color-dark;
+
+    span {
+      color: $color-orange;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    h3 {
+      margin: 3rem 0 1rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    p {
+      margin: 0;
+      color: rgba($color-white, 0.5);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+  }
+
+  &__expectations-list {
+    border-top: 1px solid rgba($color-white, 0.08);
+
+    > div {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba($color-white, 0.08);
+
+      span {
+        color: $color-orange;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.7rem;
+      }
+
+      p {
+        margin: 0;
+        color: rgba($color-white, 0.75);
+        font-family: 'Lato', sans-serif;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  &__pillars-grid {
+    grid-template-columns: repeat(4, 1fr);
+
+    article {
+      min-height: 260px;
+    }
+  }
+
+  &__cta {
+    padding: 8rem 5%;
+    text-align: center;
+    background-color: $color-purple;
+  }
+
+  &__cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+
+    > span {
+      display: block;
+      margin-bottom: 1rem;
+      color: rgba($color-white, 0.55);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 2.5rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1.05;
+
+      strong {
+        color: $color-orange;
+        font-weight: 600;
+      }
+    }
+
+    .mentorship__button {
+      background: $color-white;
+      border-color: $color-white;
+      color: $color-purple;
+
+      &:hover {
+        background: transparent;
+        color: $color-white;
+      }
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .mentorship {
+    &__hero {
+      min-height: 80vh;
+      padding: 7rem 1.25rem 5rem;
+    }
+
+    &__hero h1 {
+      font-size: clamp(3rem, 14vw, 5rem);
+    }
+
+    &__hero p {
+      font-size: 0.95rem;
+    }
+
+    &__about,
+    &__dedication,
+    &__expectations,
+    &__pillars {
+      padding: 5rem 0;
+    }
+
+    &__about-content {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    &__dedication-grid,
+    &__pillars-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__info-card,
+    &__pillars-grid article {
+      min-height: auto;
+    }
+
+    &__cta {
+      padding: 5rem 1.25rem;
+    }
+  }
+}

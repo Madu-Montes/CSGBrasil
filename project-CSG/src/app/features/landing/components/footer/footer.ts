@@ -53,7 +53,7 @@ export class Footer {
     },
     {
       label: 'Parcerias',
-      url: '#parceiros',
+      url: '#apoiadores',
     },
     {
       label: 'Perguntas Frequentes',
