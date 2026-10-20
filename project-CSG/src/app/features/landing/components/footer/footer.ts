@@ -20,27 +20,27 @@ interface FooterLink {
 })
 export class Footer {
   socialLinks: SocialLink[] = [
-    {
-      name: 'Instagram',
-      icon: '◎',
-      url: 'https://www.instagram.com/cyber_securitygirlsbr/?source=omni_redirect',
-    },
-    {
-      name: 'LinkedIn',
-      icon: 'in',
-      url: 'https://www.linkedin.com/company/cybersecuritygirlsbr/posts/?feedView=all',
-    },
-    {
-      name: 'YouTube',
-      icon: '▶',
-      url: 'https://www.youtube.com/@cybersecuritygirlsbr7425',
-    },
-    {
-      name: 'GitHub',
-      icon: '◉',
-      url: '#',
-    },
-  ];
+  {
+    name: 'Instagram',
+    icon: 'assets/icons/instagram-logo.svg',
+    url: 'https://www.instagram.com/cyber_securitygirlsbr/?source=omni_redirect',
+  },
+  {
+    name: 'LinkedIn',
+    icon: 'assets/icons/linkedin-logo.svg',
+    url: 'https://www.linkedin.com/company/cybersecuritygirlsbr/posts/?feedView=all',
+  },
+  {
+    name: 'YouTube',
+    icon: 'assets/icons/youtube-logo.svg',
+    url: 'https://www.youtube.com/@cybersecuritygirlsbr7425',
+  },
+  {
+    name: 'GitHub',
+    icon: 'assets/icons/github-logo.svg',
+    url: '#',
+  },
+];
 
   footerLinks: FooterLink[] = [
     {
@@ -53,7 +53,7 @@ export class Footer {
     },
     {
       label: 'Parcerias',
-      url: '#parceiros',
+      url: '#apoiadores',
     },
     {
       label: 'Perguntas Frequentes',

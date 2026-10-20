@@ -23,7 +23,7 @@ export class Events {
   featuredEvent: Event = {
     day: '12',
     month: 'SET',
-    type: 'Workshop',
+    type: 'Village',
     title: 'Segurança na prática',
     description:
       'Uma experiência para aprender conceitos de cibersegurança de forma prática, acessível e colaborativa.',

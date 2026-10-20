@@ -24,20 +24,20 @@ export class Products {
 
   products: Product[] = [
     {
-      name: 'Camiseta CSG',
+      name: 'Camiseta',
       description:
         'Vista a comunidade e leve a identidade da CSG com você.',
       price: 59.9,
-      image: 'assets/images/products/camiseta-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'whatsapp',
       purchaseUrl: '#',
     },
     {
-      name: 'Caneca CSG',
+      name: 'Caneca CYBER',
       description:
         'Para acompanhar seus estudos, projetos e aquela sessão de código.',
       price: 39.9,
-      image: 'assets/images/products/caneca-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },
@@ -46,25 +46,25 @@ export class Products {
       description:
         'Prática, estilosa e com a identidade da nossa comunidade.',
       price: 34.9,
-      image: 'assets/images/products/ecobag-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'whatsapp',
       purchaseUrl: '#',
     },
     {
-      name: 'Adesivos CSG',
+      name: 'Pack adesivos CSG',
       description:
         'Um pack para deixar seu notebook com mais personalidade.',
       price: 19.9,
-      image: 'assets/images/products/adesivos-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },
     {
-      name: 'Touca CSG',
+      name: 'Touca',
       description:
         'Uma touca para deixar no estilo cyber.',
       price: 19.9,
-      image: 'assets/images/products/adesivos-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },

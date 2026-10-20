@@ -1,0 +1,452 @@
+@use '../../styles/variables' as *;
+
+.mentorship {
+  overflow: hidden;
+  background: $color-dark;
+  color: $color-white;
+
+  &__container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+  }
+
+  &__hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 3rem 5% 6rem;
+    overflow: hidden;
+  }
+
+  &__grid,
+  &__cta-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+      linear-gradient(
+        rgba($color-white, 0.025) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        rgba($color-white, 0.025) 1px,
+        transparent 1px
+      );
+
+    background-size: 5rem 5rem;
+  }
+
+  &__grid::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 5%;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 50%;
+    background: rgba($color-purple, 0.12);
+    filter: blur(110px);
+  }
+
+  &__hero-content {
+    position: relative;
+    z-index: 1;
+    width: min(900px, 100%);
+  }
+
+  &__eyebrow,
+  &__label,
+  &__hero-index {
+    font-family: 'Space Mono', monospace;
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 1.75rem;
+    color: $color-orange;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  &__hero h1 {
+    max-width: 900px;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 500;
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+
+    span {
+      display: block;
+      color: $color-orange;
+    }
+  }
+
+  &__hero p {
+    max-width: 570px;
+    margin: 2.5rem 0;
+    color: rgba($color-white, 0.58);
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border: 1px solid $color-orange;
+    border-radius: 6px;
+    background: $color-orange;
+    color: $color-white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+
+    span {
+      transition: transform 0.25s ease;
+    }
+
+    &:hover {
+      background: transparent;
+      color: $color-orange;
+      transform: translateY(-2px);
+
+      span {
+        transform: translate(2px, -2px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-orange;
+      outline-offset: 4px;
+    }
+  }
+
+  &__hero-index {
+    position: absolute;
+    right: 5%;
+    bottom: 3rem;
+    z-index: 1;
+    display: flex;
+    gap: 1.5rem;
+    color: rgba($color-white, 0.25);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  &__intro,
+  &__how,
+  &__expectations,
+  &__pillars {
+    padding: 9rem 0;
+  }
+
+  &__how,
+  &__pillars {
+    background: darken($color-dark, 1%);
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 4rem;
+    color: rgba($color-white, 0.38);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    span:first-child {
+      color: $color-orange;
+    }
+  }
+
+  &__intro-content {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 6rem;
+
+    h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.04em;
+
+      span {
+        color: $color-orange;
+      }
+    }
+
+    div {
+      padding-top: 0.5rem;
+    }
+
+    p {
+      margin: 0 0 1.5rem;
+      color: rgba($color-white, 0.55);
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+  }
+
+  &__heading {
+    max-width: 700px;
+    margin-bottom: 4rem;
+
+    h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.04em;
+
+      span {
+        color: $color-orange;
+      }
+    }
+  }
+
+  &__steps {
+    border-top: 1px solid rgba($color-white, 0.08);
+  }
+
+  &__step {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 3rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba($color-white, 0.08);
+
+    > span {
+      color: $color-orange;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+    }
+
+    h3 {
+      margin: 0 0 0.75rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+    }
+
+    p {
+      max-width: 600px;
+      margin: 0;
+      color: rgba($color-white, 0.5);
+      font-family: 'Lato', sans-serif;
+      line-height: 1.7;
+    }
+  }
+
+  &__expectations-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 6rem;
+
+    h2 {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 500;
+      line-height: 1;
+
+      span {
+        display: block;
+        color: $color-orange;
+      }
+    }
+  }
+
+  &__list {
+    border-top: 1px solid rgba($color-white, 0.08);
+
+    > div {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid rgba($color-white, 0.08);
+
+      span {
+        color: $color-orange;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.7rem;
+      }
+
+      p {
+        margin: 0;
+        color: rgba($color-white, 0.7);
+        font-family: 'Lato', sans-serif;
+      }
+    }
+  }
+
+  &__pillars > .mentorship__container > h2 {
+    max-width: 700px;
+    margin: 0 0 4rem;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+
+    span {
+      color: $color-orange;
+    }
+  }
+
+  &__pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid rgba($color-white, 0.08);
+    border-left: 1px solid rgba($color-white, 0.08);
+
+    article {
+      min-height: 260px;
+      padding: 2rem;
+      border-right: 1px solid rgba($color-white, 0.08);
+      border-bottom: 1px solid rgba($color-white, 0.08);
+
+      > span {
+        color: $color-orange;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.7rem;
+      }
+
+      h3 {
+        margin: 4rem 0 1rem;
+        font-family: 'Poppins', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 500;
+      }
+
+      p {
+        max-width: 400px;
+        margin: 0;
+        color: rgba($color-white, 0.5);
+        font-family: 'Lato', sans-serif;
+        line-height: 1.7;
+      }
+    }
+  }
+
+  &__cta {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 10rem 5%;
+    overflow: hidden;
+    background: $color-purple;
+    text-align: center;
+  }
+
+  &__cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+
+    > span {
+      display: block;
+      margin-bottom: 1.5rem;
+      color: rgba($color-white, 0.5);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0 0 2.5rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+
+      strong {
+        color: $color-orange;
+        font-weight: 600;
+      }
+    }
+
+    .mentorship__button {
+      background: $color-white;
+      border-color: $color-white;
+      color: $color-purple;
+
+      &:hover {
+        background: transparent;
+        color: $color-white;
+      }
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .mentorship {
+    &__hero {
+      min-height: 90vh;
+      padding: 8rem 1.25rem 5rem;
+    }
+
+    &__hero h1 {
+      font-size: clamp(3.2rem, 14vw, 5rem);
+    }
+
+    &__hero p {
+      font-size: 0.95rem;
+    }
+
+    &__hero-index {
+      right: 1.25rem;
+      bottom: 2rem;
+    }
+
+    &__intro,
+    &__how,
+    &__expectations,
+    &__pillars {
+      padding: 6rem 0;
+    }
+
+    &__intro-content,
+    &__expectations-content {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    &__step {
+      grid-template-columns: 40px 1fr;
+      gap: 1rem;
+    }
+
+    &__pillar-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__pillar-grid article {
+      min-height: 220px;
+    }
+
+    &__cta {
+      padding: 7rem 1.25rem;
+    }
+  }
+}
