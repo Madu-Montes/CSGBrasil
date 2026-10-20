@@ -28,7 +28,7 @@ export class Products {
       description:
         'Vista a comunidade e leve a identidade da CSG com você.',
       price: 59.9,
-      image: 'assets/images/tshirtMock.png',
+      image: 'assets/images/mocks.png',
       purchaseType: 'whatsapp',
       purchaseUrl: '#',
     },
@@ -37,7 +37,7 @@ export class Products {
       description:
         'Para acompanhar seus estudos, projetos e aquela sessão de código.',
       price: 39.9,
-      image: 'assets/images/canecaMock.png',
+      image: 'assets/images/mocks.png',
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },
@@ -46,7 +46,7 @@ export class Products {
       description:
         'Prática, estilosa e com a identidade da nossa comunidade.',
       price: 34.9,
-      image: 'assets/images/ecobagMock.png',
+      image: 'assets/images/mocks.png',
       purchaseType: 'whatsapp',
       purchaseUrl: '#',
     },
@@ -55,7 +55,7 @@ export class Products {
       description:
         'Um pack para deixar seu notebook com mais personalidade.',
       price: 19.9,
-      image: 'assets/images/products/adesivos-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },
@@ -64,7 +64,7 @@ export class Products {
       description:
         'Uma touca para deixar no estilo cyber.',
       price: 19.9,
-      image: 'assets/images/products/adesivos-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },
