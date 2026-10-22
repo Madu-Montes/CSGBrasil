@@ -73,7 +73,7 @@ export class Products {
       description:
         'Uma touca para deixar no estilo cyber.',
       price: 19.9,
-      image: 'assets/images/products/adesivos-csg.jpg',
+      image: 'assets/images/mocks.png',
       purchaseType: 'shopee',
       purchaseUrl: '#',
     },
