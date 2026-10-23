@@ -3,47 +3,71 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: max(700px, calc(100svh - 80px));
-
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
-  gap: 0;
-
-  padding: 7rem 4.75rem 3rem;
-  background-color: $color-dark;
+  min-height: max(720px, calc(100svh - 80px));
+  padding: 5rem 4.25rem 3rem;
+  background:
+    radial-gradient(ellipse at 85% 75%, rgba(252, 74, 12, 0.13), transparent 38%),
+    radial-gradient(ellipse at 60% 35%, rgba(106, 40, 150, 0.08), transparent 35%), $color-dark;
+  color: $color-white;
   overflow: clip;
 
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.25;
+    background-image: radial-gradient(rgba(255, 92, 38, 0.8) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 45%, black 100%);
+  }
+
   &__content {
-    min-width: 0;
-    max-width: 850px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    min-width: 0;
+    max-width: 900px;
   }
 
   &__eyebrow {
-    display: inline-block;
-    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 1.25rem;
     color: $color-orange;
     font-family: 'Poppins', sans-serif;
-    font-size: clamp(0.7rem, 1vw, 0.85rem);
+    font-size: clamp(0.7rem, 1vw, 0.9rem);
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
+
+    &::after {
+      content: '';
+      width: clamp(2rem, 9vw, 7rem);
+      height: 2px;
+      background: $color-orange;
+    }
   }
 
   &__title {
     margin: 0;
-    color: $color-gray;
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(2.5rem, 5vw, 6.5rem);
-    font-weight: 800;
-    line-height: 0.98;
-    letter-spacing: -0.04em;
-    overflow-wrap: break-word;
+    color: $color-white;
+    font-family: 'Barlow Condensed', Impact, sans-serif;
+    font-size: clamp(4rem, 7.1vw, 7.6rem);
+    font-weight: 900;
+    line-height: 0.90;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    overflow-wrap: normal;
 
     span {
-      background: linear-gradient(270deg, #fc4a0c 0%, #ff5c26 50%, #ffb199 100%);
+      display: inline-block;
+      margin-top: 0.08em;
+      background: linear-gradient(100deg, #ff7964 0%, #ff4b26 48%, #ff6b00 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -52,18 +76,18 @@
   }
 
   &__description {
-    max-width: 600px;
+    max-width: 540px;
     margin: 1.75rem 0 0;
-    color: rgba($color-gray, 0.75);
+    color: rgba($color-gray, 0.82);
     font-family: 'Lato', sans-serif;
-    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
-    line-height: 1.7;
+    font-size: clamp(1rem, 1.15vw, 1.15rem);
+    line-height: 1.65;
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.85rem;
     margin-top: 2rem;
   }
 
@@ -72,34 +96,34 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
-    padding: 0.85rem 1.4rem;
-    border-radius: 6px;
+    min-height: 50px;
+    padding: 0.9rem 1.4rem;
+    border: 1px solid transparent;
+    border-radius: 7px;
     font-family: 'Poppins', sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: 600;
     text-align: center;
     text-decoration: none;
     transition:
       transform 0.2s ease,
       background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
+      border-color 0.2s ease;
   }
 
   &__button_more {
-    background-color: $color-orange;
+    background: $color-orange;
     color: $color-black;
 
     &:hover {
-      background-color: $color-orange-light;
+      background: $color-orange-light;
       transform: translateY(-3px);
     }
   }
 
   &__button_form {
+    border-color: rgba($color-gray, 0.65);
     color: $color-white;
-    border: 1px solid rgba($color-gray, 0.75);
 
     &:hover {
       border-color: $color-orange;
@@ -109,88 +133,116 @@
   }
 
   &__illustration {
-    width: 100%;
+    position: relative;
+    z-index: 1;
+    align-self: stretch;
     min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-right: -4rem;
+    pointer-events: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      right: 10%;
+      bottom: 7%;
+      width: 75%;
+      height: 12%;
+      border-radius: 50%;
+      background: rgba(255, 75, 20, 0.45);
+      filter: blur(40px);
+    }
 
     img {
       display: block;
-      width: 100%;
-      max-width: 500px;
-      max-height: 70svh;
+      width: 125%;
+      max-width: 780px;
+      max-height: 88svh;
       height: auto;
       object-fit: contain;
+      object-position: center;
+      filter: drop-shadow(0 20px 50px rgba(0, 0, 0, 0.3));
     }
   }
 }
 
-/* Notebooks menores e tablets em paisagem */
 @media (max-width: 1100px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     padding-inline: 2.5rem;
 
     &__title {
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-size: clamp(4rem, 7vw, 6rem);
     }
 
-    &__illustration img {
-      max-width: 400px;
+    &__illustration {
+      margin-right: -2.5rem;
+
+      img {
+        width: 135%;
+      }
     }
   }
 }
 
-/* Tablets e celulares */
 @media (max-width: 800px) {
   .hero {
-    min-height: auto;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
-    padding: 8rem 1.5rem 3rem;
+    gap: 0.75rem;
+    min-height: auto;
+    padding: 5rem 1.5rem 2.5rem;
 
     &__content {
       max-width: 650px;
     }
 
     &__title {
-      font-size: clamp(2.5rem, 8vw, 4.5rem);
-      line-height: 1;
+      font-size: clamp(4rem, 12vw, 6.5rem);
+      line-height: 0.85;
     }
 
     &__description {
-      margin-top: 1.5rem;
+      max-width: 540px;
+      margin-top: 1.4rem;
     }
 
     &__illustration {
-      margin: 0 auto;
-      max-width: 440px;
+      width: 100%;
+      min-height: 0;
+      margin: -0.5rem auto -1rem;
 
       img {
-        width: 100%;
+        width: min(112%, 560px);
+        max-width: none;
         max-height: none;
       }
     }
   }
 }
 
-/* Celulares menores */
 @media (max-width: 480px) {
   .hero {
-    gap: 2rem;
-    padding: 7rem 1.25rem;
+    padding: 4.5rem 1.15rem 2rem;
+    gap: 0.5rem;
 
     &__eyebrow {
+      gap: 0.5rem;
       margin-bottom: 1rem;
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       letter-spacing: 0.1em;
+
+      &::after {
+        width: 2rem;
+      }
     }
 
     &__title {
-      font-size: clamp(2.15rem, 10vw, 3rem);
-      line-height: 1.04;
-      letter-spacing: -0.045em;
+      font-size: clamp(3.4rem, 14vw, 4.6rem);
+      line-height: 0.87;
+      letter-spacing: -0.025em;
 
       br {
         display: none;
@@ -198,26 +250,28 @@
     }
 
     &__description {
-      font-size: 1rem;
-      line-height: 1.65;
+      font-size: 0.98rem;
+      line-height: 1.6;
     }
 
     &__actions {
       flex-direction: column;
       align-items: stretch;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
     }
 
     &__button_more,
     &__button_form {
       width: 100%;
-      min-height: 48px;
-      padding: 0.85rem 1rem;
     }
 
     &__illustration {
-      max-width: 320px;
+      margin: 0.25rem auto -0.5rem;
+
+      img {
+        width: min(115%, 420px);
+      }
     }
   }
 }

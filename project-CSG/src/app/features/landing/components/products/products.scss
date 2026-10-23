@@ -1,9 +1,16 @@
 @use '../../../../styles/variables' as *;
 
 .products {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background-color: $color-dark;
   padding: 8rem 5%;
   color: $color-white;
+  overflow: clip;
 
   &__background {
     position: absolute;
@@ -77,12 +84,7 @@
 
     span {
       display: block;
-      background: linear-gradient(
-        90deg,
-        $color-orange,
-        $color-orange-light,
-        $color-orange-soft
-      );
+      background: linear-gradient(90deg, $color-orange, $color-orange-light, $color-orange-soft);
 
       background-clip: text;
       -webkit-background-clip: text;
@@ -105,16 +107,25 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 
   &__carousel {
     display: flex;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
     gap: 1.5rem;
-    width: 100%;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    box-sizing: border-box;
 
     &::-webkit-scrollbar {
       display: none;
@@ -123,6 +134,8 @@
 
   &__card {
     flex: 0 0 calc(33.333% - 1rem);
+    min-width: 0;
+    box-sizing: border-box;
     overflow: hidden;
     scroll-snap-align: start;
     border: 1px solid rgba($color-white, 0.08);
