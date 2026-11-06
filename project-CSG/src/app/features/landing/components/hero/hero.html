@@ -1,6 +1,5 @@
 <section class="hero" id="inicio">
   <div class="hero__content">
-
     <span class="hero__eyebrow">
       Cyber Security Girls BR
     </span>
@@ -19,15 +18,23 @@
     </p>
 
     <div class="hero__actions">
-      <a href="https://www.linkedin.com/company/cybersecuritygirlsbr/posts/?feedView=all" target="_blank" class="hero__button_more">
+      <a
+        href="https://www.linkedin.com/company/cybersecuritygirlsbr/posts/?feedView=all"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hero__button_more"
+      >
         Conheça a CSG
       </a>
-      <a href="https://forms.gle/N1k3Uyhe5kv3DEeR8"
-          target="_blank" class="hero__button_form">
-        Quero me voluntariar
-      </a>
-    </div>
 
+      <button
+        type="button"
+        class="hero__button_form"
+        (click)="openJoinModal()"
+      >
+        Faça parte
+      </button>
+    </div>
   </div>
 
   <div class="hero__illustration">
@@ -37,3 +44,59 @@
     >
   </div>
 </section>
+
+<div
+  class="join-modal"
+  *ngIf="isJoinModalOpen"
+  (click)="closeJoinModal()"
+>
+  <div
+    class="join-modal__content"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="join-modal-title"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      type="button"
+      class="join-modal__close"
+      aria-label="Fechar modal"
+      (click)="closeJoinModal()"
+    >
+      &times;
+    </button>
+
+    <div class="join-modal__header">
+      <span class="join-modal__icon">
+        <i class="fa-solid fa-users"></i>
+      </span>
+
+      <h2 id="join-modal-title">
+        Faça parte do CyberSecurityGirls
+      </h2>
+
+      <p>
+        Escolha como você gostaria de contribuir com nossa comunidade.
+      </p>
+    </div>
+
+    <div class="join-modal__options">
+      <button
+        type="button"
+        class="join-modal__option"
+        *ngFor="let option of participationOptions"
+        (click)="openParticipationForm(option.url)"
+      >
+        <i [class]="option.icon"></i>
+
+        <span class="join-modal__option-title">
+          {{ option.title }}
+        </span>
+
+        <span class="join-modal__option-description">
+          {{ option.description }}
+        </span>
+      </button>
+    </div>
+  </div>
+</div>

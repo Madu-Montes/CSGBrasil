@@ -169,6 +169,173 @@
   }
 }
 
+.join-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+
+  animation: modalFadeIn 0.25s ease;
+
+  &__content {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: 20px;
+    border: 1px solid #292929;
+    border-radius: 22px;
+    background: #080808;
+    color: #fff;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+
+    animation: modalSlideUp 0.3s ease;
+  }
+
+  &__close {
+    position: absolute;
+    top: 12px;
+    right: 22px;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    background: transparent;
+    color: #aaa;
+    font-size: 28px;
+    cursor: pointer;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  &__header {
+    margin-bottom: 16px;
+    padding: 22px 14px;
+    border-radius: 16px;
+    background: #252525;
+    text-align: center;
+
+    h2 {
+      margin: 12px 0 8px;
+      font-size: 21px;
+    }
+
+    p {
+      margin: 0;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  }
+
+  &__icon {
+    font-size: 22px;
+  }
+
+  &__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  &__option {
+    display: flex;
+    min-height: 140px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px 14px;
+    border: 1px solid #242424;
+    border-radius: 16px;
+    background: #080808;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: #f47735;
+      background: #17110e;
+      transform: translateY(-3px);
+    }
+
+    i {
+      color: #bbb;
+      font-size: 21px;
+    }
+  }
+
+  &__option-title {
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  &__option-description {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .join-modal {
+    padding: 14px;
+
+    &__content {
+      padding: 14px;
+    }
+
+    &__header {
+      h2 {
+        font-size: 18px;
+      }
+    }
+
+    &__option {
+      min-height: 130px;
+      padding: 12px;
+    }
+
+    &__option-title {
+      font-size: 16px;
+    }
+
+    &__option-description {
+      font-size: 12px;
+    }
+  }
+}
+
 @media (max-width: 1100px) {
   .hero {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
