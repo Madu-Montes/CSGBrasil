@@ -16,25 +16,25 @@ participationOptions = [
     title: 'Embaixador(a)',
     description: 'Represente a CSG na sua região.',
     icon: 'fa-solid fa-location-dot',
-    url: ''
+    url: 'https://forms.gle/i8gSbcmT3g3bn1ws7'
   },
   {
-    title: 'Parceiro(a)',
+    title: 'Apoiador(a)',
     description: 'Apoie iniciativas conosco.',
     icon: 'fa-solid fa-handshake',
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSdPsw9RfM_nPHVsnTTIbSIpU_jh6--4rMDOo0WlBb1T_yg3tg/viewform?usp=sharing&ouid=110553658825822818413'
+    url: 'https://forms.gle/6er1yTTiAfk9iFYJ6'
   },
   {
     title: 'Mentor(a)',
     description: 'Contribua para o futuro de alguém.',
     icon: 'fa-regular fa-heart',
-    url: '' // Inserir formulário de Apoiador
+    url: 'https://forms.gle/fzjWskQq6DNvY7qD9'
   },
   {
     title: 'Voluntário(a)',
     description: 'Compartilhe seu tempo e talento.',
     icon: 'fa-solid fa-hand-holding-heart',
-    url: 'https://docs.google.com/forms/d/e/1FAIpQLSeuenhuOHWtbJ59ZLVyZGbOk2RPdA4YZsVBc2RCdpCzIkrtrw/viewform?usp=dialog'
+    url: 'https://forms.gle/Ks7fGERXW7U9TJmm7'
   }
 ];
 

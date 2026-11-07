@@ -35,11 +35,11 @@ export class Footer {
     icon: 'assets/icons/youtube-logo.svg',
     url: 'https://www.youtube.com/@cybersecuritygirlsbr7425',
   },
-  {
+  /*{
     name: 'GitHub',
     icon: 'assets/icons/github-logo.svg',
     url: '#',
-  },
+  },*/
 ];
 
   footerLinks: FooterLink[] = [
@@ -49,11 +49,11 @@ export class Footer {
     },
     {
       label: 'Seja uma Embaixadora',
-      url: '#',
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSeuenhuOHWtbJ59ZLVyZGbOk2RPdA4YZsVBc2RCdpCzIkrtrw/viewform',
     },
     {
       label: 'Parcerias',
-      url: '#apoiadores',
+      url: 'https://docs.google.com/forms/d/e/1FAIpQLSdPsw9RfM_nPHVsnTTIbSIpU_jh6--4rMDOo0WlBb1T_yg3tg/viewform',
     },
     {
       label: 'Perguntas Frequentes',
