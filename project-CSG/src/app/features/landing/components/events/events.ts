@@ -21,16 +21,16 @@ interface Event {
 })
 export class Events {
   featuredEvent: Event = {
-    day: '12',
-    month: 'SET',
-    type: 'Village',
-    title: 'Segurança na prática',
+    day: '14',
+    month: 'NOV',
+    type: 'Evento',
+    title: 'BSides Brasília 2026',
     description:
-      'Uma experiência para aprender conceitos de cibersegurança de forma prática, acessível e colaborativa.',
-    location: 'Online',
-    time: '19:00',
-    image: 'assets/images/events/event-featured.jpg',
-    link: '#'
+      'Conferência de segurança da informação organizada por profissionais e entusiastas da área.',
+    location: 'Presencial',
+    time: '08:30',
+    image: 'assets/images/BSidesBSB2026.png',
+    link: 'https://www.sympla.com.br/evento/security-bsides-brasilia-bsidesbsb-2026/3572551'
   };
 
   events: Event[] = [
