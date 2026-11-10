@@ -26,17 +26,17 @@ export class Supportes implements AfterViewInit, OnDestroy {
   supportes: Supporter[] = [
     {
       name: 'IAM Brasil',
-      logo: 'assets/images/IAM.png',
+      logo: 'assets/images/supporters/IAM.png',
       website: 'https://iambrasil.com.br/',
     },
     {
       name: 'Oracle',
-      logo: 'assets/images/Oracle.png',
+      logo: 'assets/images/supporters/Oracle.png',
       website: 'https://www.oracle.com/br/',
     },
     {
       name: 'Hekate, Inc.',
-      logo: 'assets/images/Hekate.png',
+      logo: 'assets/images/supporters/Hekate.png',
       website: 'https://www.hekateinc.com/',
     },
   ];

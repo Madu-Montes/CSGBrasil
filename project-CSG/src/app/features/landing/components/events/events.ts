@@ -29,7 +29,7 @@ export class Events {
       'Conferência de segurança da informação organizada por profissionais e entusiastas da área.',
     location: 'Presencial',
     time: '08:30',
-    image: 'assets/images/BSidesBSB2026.png',
+    image: 'assets/images/events/BSidesBSB2026.png',
     link: 'https://www.sympla.com.br/evento/security-bsides-brasilia-bsidesbsb-2026/3572551'
   };
 
