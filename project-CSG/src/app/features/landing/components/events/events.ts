@@ -1,71 +1,106 @@
-import { Component } from '@angular/core';
 
-interface Event {
-  day: string;
-  month: string;
-  type: string;
+import { Component } from '@angular/core';
+import { DatePipe } from '@angular/common';
+
+interface CsgEvent {
+  id: number;
   title: string;
+  type: string;
   description: string;
+
+  dateTime: string;
+
+  modality: 'ONLINE' | 'PRESENTIAL';
   location: string;
-  time: string;
-  image: string;
-  link: string;
+
+  imageUrl: string | null;
+  registrationUrl: string | null;
+
+  status: 'DRAFT' | 'PUBLISHED' | 'CANCELED';
 }
 
 @Component({
   selector: 'app-events',
   standalone: true,
-  imports: [],
+  imports: [DatePipe],
   templateUrl: './events.html',
   styleUrl: './events.scss'
 })
 export class Events {
-  featuredEvent: Event = {
-    day: '14',
-    month: 'NOV',
-    type: 'Evento',
-    title: 'BSides Brasília 2026',
-    description:
-      'Conferência de segurança da informação organizada por profissionais e entusiastas da área.',
-    location: 'Presencial',
-    time: '08:30',
-    image: 'assets/images/events/BSidesBSB2026.png',
-    link: 'https://www.sympla.com.br/evento/security-bsides-brasilia-bsidesbsb-2026/3572551'
-  };
 
-  events: Event[] = [
+  allEvents: CsgEvent[] = [
     {
-      day: '24',
-      month: 'SET',
-      type: 'Mentoria',
-      title: 'Carreira em Cybersecurity',
-      description: '',
-      location: 'Online',
-      time: '19:00',
-      image: '',
-      link: '#'
+      id: 1,
+      title: 'Cybersecurity Summit',
+      type: 'Evento',
+      description:
+        'Encontro sobre segurança da informação e tecnologia.',
+      dateTime: '2027-01-15T09:00:00-03:00',
+      modality: 'PRESENTIAL',
+      location: 'São Paulo, SP',
+      imageUrl: 'assets/images/events/summit.png',
+      registrationUrl: 'https://example.com/evento',
+      status: 'PUBLISHED'
     },
     {
-      day: '08',
-      month: 'OUT',
-      type: 'Palestra',
+      id: 2,
       title: 'Mulheres na Segurança',
-      description: '',
+      type: 'Palestra',
+      description:
+        'Um encontro para compartilhar experiências na área de cybersecurity.',
+      dateTime: '2027-01-23T19:30:00-03:00',
+      modality: 'ONLINE',
       location: 'Online',
-      time: '19:30',
-      image: '',
-      link: '#'
+      imageUrl: null,
+      registrationUrl: null,
+      status: 'PUBLISHED'
     },
     {
-      day: '22',
-      month: 'OUT',
-      type: 'Workshop',
+      id: 3,
       title: 'Fundamentos de Segurança',
-      description: '',
+      type: 'Workshop',
+      description:
+        'Workshop introdutório sobre fundamentos de segurança.',
+      dateTime: '2027-02-10T14:00:00-03:00',
+      modality: 'ONLINE',
       location: 'Online',
-      time: '19:00',
-      image: '',
-      link: '#'
+      imageUrl: null,
+      registrationUrl: null,
+      status: 'PUBLISHED'
+    },
+    {
+      id: 4,
+      title: 'Evento em planejamento',
+      type: 'Mentoria',
+      description: 'Evento ainda não publicado.',
+      dateTime: '2027-02-20T19:00:00-03:00',
+      modality: 'ONLINE',
+      location: 'Online',
+      imageUrl: null,
+      registrationUrl: null,
+      status: 'DRAFT'
     }
   ];
+
+  get upcomingEvents(): CsgEvent[] {
+    const now = new Date();
+
+    return this.allEvents
+      .filter(event =>
+        event.status === 'PUBLISHED' &&
+        new Date(event.dateTime) > now
+      )
+      .sort((a, b) =>
+        new Date(a.dateTime).getTime() -
+        new Date(b.dateTime).getTime()
+      );
+  }
+
+  get featuredEvent(): CsgEvent | null {
+    return this.upcomingEvents[0] ?? null;
+  }
+
+  get events(): CsgEvent[] {
+    return this.upcomingEvents.slice(1);
+  }
 }
