@@ -1,9 +1,8 @@
 <section class="events" id="eventos">
+  <!-- HEADER -->
   <div class="events__header">
     <div>
-      <span class="events__eyebrow">
-        Acontece na CSG
-      </span>
+      <span class="events__eyebrow"> Acontece na CSG </span>
 
       <h2 class="events__title">
         Conhecimento que
@@ -12,92 +11,128 @@
     </div>
 
     <p class="events__description">
-      Encontros, palestras, workshops e experiências para
-      aprender, compartilhar e crescer em comunidade.
+      Encontros, palestras, workshops e experiências para aprender, compartilhar e crescer em
+      comunidade.
     </p>
   </div>
 
-  <div class="events__featured">
-    <div class="events__featured-image">
-      <img
-        [src]="featuredEvent.image"
-        [alt]="featuredEvent.title"
-      />
+  <!-- EVENTO EM DESTAQUE -->
+  @if (featuredEvent; as featured) {
+    <div class="events__featured">
+      <div class="events__featured-image">
+        <img
+          [src]="featured.imageUrl || 'assets/images/events/event-default.png'"
+          [alt]="featured.title"
+        />
 
-      <span class="events__featured-tag">
-        Destaque
-      </span>
-    </div>
-
-    <div class="events__featured-content">
-      <div class="events__date">
-        <strong>{{ featuredEvent.day }}</strong>
-
-        <span>
-          {{ featuredEvent.month }}
-        </span>
+        <span class="events__featured-tag"> Destaque </span>
       </div>
-      <div class="events__featured-info">
-        <span class="events__type">
-          {{ featuredEvent.type }}
-        </span>
 
-        <h3>
-          {{ featuredEvent.title }}
-        </h3>
+      <div class="events__featured-content">
+        <div class="events__date">
+          <strong>
+            {{ featured.dateTime | date: 'dd' }}
+          </strong>
 
-        <p>
-          {{ featuredEvent.description }}
-        </p>
-
-        <div class="events__meta">
-          <span>{{ featuredEvent.location }}</span>
-          <span>{{ featuredEvent.time }}</span>
+          <span>
+            {{ featured.dateTime | date: 'MMM' }}
+          </span>
         </div>
 
-        <a
-          [href]="featuredEvent.link"
-          class="events__button"
-        >
-          Ver evento
-          <span>↗</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <div class="events__list">
-    @for (event of events; track event.title) {
-      <article class="events__card">
-
-        <div class="events__card-date">
-          <strong>{{ event.day }}</strong>
-          <span>{{ event.month }}</span>
-        </div>
-
-        <div class="events__card-content">
+        <div class="events__featured-info">
           <span class="events__type">
-            {{ event.type }}
+            {{ featured.type }}
           </span>
 
           <h3>
-            {{ event.title }}
+            {{ featured.title }}
           </h3>
 
-          <span class="events__card-meta">
-            {{ event.location }} · {{ event.time }}
-          </span>
+          <p>
+            {{ featured.description }}
+          </p>
+
+          <div class="events__meta">
+            <span>
+              {{ featured.modality === 'ONLINE' ? 'Online' : 'Presencial' }}
+            </span>
+
+            <span>
+              {{ featured.location }}
+            </span>
+
+            <span>
+              {{ featured.dateTime | date: 'HH:mm' }}
+            </span>
+          </div>
+
+          @if (featured.registrationUrl) {
+            <a
+              [href]="featured.registrationUrl"
+              class="events__button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Ver evento
+              <span>↗</span>
+            </a>
+          }
         </div>
+      </div>
+    </div>
+  } @else {
+    <!-- NENHUM EVENTO FUTURO -->
+    <div class="events__empty">
+      <h3>Novidades em breve!</h3>
 
-        <a
-          [href]="event.link"
-          class="events__card-link"
-          [attr.aria-label]="'Ver evento ' + event.title"
-        >
-          ↗
-        </a>
+      <p>Estamos preparando novos encontros. Fique de olho nas próximas novidades da CSG.</p>
+    </div>
+  }
 
-      </article>
-    }
-  </div>
+  <!-- LISTA DE EVENTOS -->
+  @if (events.length > 0) {
+    <div class="events__list">
+      @for (event of events; track event.id) {
+        <article class="events__card">
+          <div class="events__card-date">
+            <strong>
+              {{ event.dateTime | date: 'dd' }}
+            </strong>
+
+            <span>
+              {{ event.dateTime | date: 'MMM' }}
+            </span>
+          </div>
+
+          <div class="events__card-content">
+            <span class="events__type">
+              {{ event.type }}
+            </span>
+
+            <h3>
+              {{ event.title }}
+            </h3>
+
+            <span class="events__card-meta">
+              {{ event.modality === 'ONLINE' ? 'Online' : 'Presencial' }}
+              ·
+              {{ event.dateTime | date: 'HH:mm' }}
+            </span>
+          </div>
+
+          @if (event.registrationUrl) {
+            <a
+              [href]="event.registrationUrl"
+              class="events__card-link"
+              [attr.aria-label]="'Ver evento ' + event.title"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ↗
+            </a>
+          }
+        </article>
+      }
+    </div>
+  }
 </section>
